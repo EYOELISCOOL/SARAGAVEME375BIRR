@@ -2411,6 +2411,76 @@
             font-style: italic;
         }
 
+        /* ---- 50% deposit / Telebirr / contact ---- */
+        .deposit-box {
+            background: #f5f0ea;
+            border: 1px solid var(--vvx-black, #1a1a1a);
+            padding: 1.4rem 1.6rem;
+            margin-top: 1.4rem;
+            border-radius: 4px;
+            color: #1a1a1a;
+        }
+        .deposit-box h3 {
+            font-family: var(--font-alt);
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin: 0 0 0.8rem;
+            color: #1a1a1a;
+        }
+        .deposit-box p {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: #1a1a1a;
+            margin: 0.5rem 0;
+        }
+        .deposit-box dl {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 0.35rem 1rem;
+            margin: 0.6rem 0;
+        }
+        .deposit-box dt {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #555;
+            align-self: center;
+        }
+        .deposit-box dd {
+            margin: 0;
+            font-family: var(--font-mono);
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            text-align: right;
+        }
+        .deposit-box dd.deposit-due {
+            font-size: 1.2rem;
+            color: var(--vvx-rust, #a8492e);
+        }
+        .deposit-box .deposit-pay {
+            margin-top: 1rem;
+            padding-top: 0.9rem;
+            border-top: 1px dashed #1a1a1a;
+        }
+        .form-group input[type="file"] {
+            padding: 0.55rem;
+            cursor: pointer;
+        }
+        .pay-preview {
+            display: none;
+            max-width: 100%;
+            max-height: 220px;
+            margin-top: 0.7rem;
+            border: var(--border-thin);
+        }
+        .contact-hint {
+            font-size: 0.75rem;
+            color: var(--vvx-text-dim);
+            margin: -0.4rem 0 1rem;
+        }
+
         .admin-wrap {
             max-width: 900px;
             margin: 0 auto;
@@ -4324,6 +4394,25 @@
                 </div>
             </div>
 
+            <!-- CONTACT: TELEGRAM / WHATSAPP -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="contactMethod">Contact me on</label>
+                    <select id="contactMethod" name="contactMethod" required data-required-msg="Please choose Telegram or WhatsApp">
+                        <option value="">— Select Telegram or WhatsApp —</option>
+                        <option value="Telegram">Telegram</option>
+                        <option value="WhatsApp">WhatsApp</option>
+                    </select>
+                    <span class="error-msg" id="contactMethodError">Please choose Telegram or WhatsApp</span>
+                </div>
+                <div class="form-group">
+                    <label for="contactUsername">Telegram / WhatsApp username</label>
+                    <input type="text" id="contactUsername" name="contactUsername" required autocomplete="off" placeholder="Your Telegram or WhatsApp username" data-required-msg="Please enter your Telegram or WhatsApp username" />
+                    <span class="error-msg" id="contactUsernameError">Please enter your Telegram or WhatsApp username</span>
+                </div>
+            </div>
+            <p class="contact-hint">We'll use this to confirm your payment and keep you updated on your order.</p>
+
             <!-- PROMO CODE SECTION -->
             <div class="promo-section" id="promoSection" style="margin: 1.2rem 0 1.8rem 0; padding: 1.2rem 0; border-top: var(--border-thin); border-bottom: var(--border-thin);">
                 <div class="promo-input-row" id="promoInputRow" style="display:flex; flex-wrap:wrap; gap:0.6rem; align-items:center;">
@@ -4346,13 +4435,31 @@
                 </div>
             </div>
 
-            <div class="cod-notice">
-                <h3>Cash on Delivery</h3>
-                <p><strong>Payment is collected upon delivery.</strong> No upfront payment required.</p>
-                <p>You will receive a <strong>receipt</strong> after placing your order. Simply pay when your package arrives.</p>
+            <div class="deposit-box" id="depositBox">
+                <h3>Pay 50% deposit first</h3>
+                <dl>
+                    <dt>Order total</dt><dd id="depositTotalAmount">—</dd>
+                    <dt>Deposit due now (50%)</dt><dd class="deposit-due" id="depositDueAmount">—</dd>
+                    <dt>Balance on delivery</dt><dd id="depositRemaining">—</dd>
+                </dl>
+                <div class="deposit-pay">
+                    <p><strong>We only accept Telebirr payments.</strong> Please send the deposit amount to:</p>
+                    <dl>
+                        <dt>Telebirr number</dt><dd>0934592679</dd>
+                        <dt>Account name</dt><dd>Eyueal</dd>
+                    </dl>
+                    <p>After sending the money, upload a screenshot of your Telebirr payment below. Your order can't be placed without it.</p>
+                </div>
             </div>
 
-            <p class="payment-note" id="paymentNote">Your order details are sent to us securely. No card details are ever collected or stored.</p>
+            <div class="form-group" style="margin-top:1.2rem;">
+                <label for="paymentFile">Payment screenshot (Telebirr)</label>
+                <input type="file" id="paymentFile" accept="image/*" required data-required-msg="Please upload your Telebirr payment screenshot" />
+                <img class="pay-preview" id="paymentPreview" alt="Payment screenshot preview" />
+                <span class="error-msg" id="paymentFileError">Please upload your Telebirr payment screenshot</span>
+            </div>
+
+            <p class="payment-note" id="paymentNote">Your order details and payment screenshot are sent to us securely. No card details are ever collected or stored.</p>
 
             <button type="submit" class="place-order-btn" id="placeOrderBtn">Place Order</button>
         </form>
@@ -10399,7 +10506,10 @@
                             <div class="cart-summary-row"><span>Shipping</span><span>${shippingDisplay}</span></div>
                             <div class="cart-summary-row total"><span>Total</span><span>${u.formatPrice(totalConverted, targetCurrency)}</span></div>
                             <div class="cart-summary-row" style="border-top:1px dashed var(--vvx-military); padding-top:0.5rem; margin-top:0.5rem;">
-                                <span style="font-size:0.75rem; color:var(--vvx-text-muted);">Payment collected on delivery</span>
+                                <span style="font-size:0.75rem; color:var(--vvx-text-muted);">Deposit due now (50%)</span><span style="font-weight:600;">${u.formatPrice(window.VVXDeposit.split(totalConverted).deposit, targetCurrency)}</span>
+                            </div>
+                            <div class="cart-summary-row">
+                                <span style="font-size:0.75rem; color:var(--vvx-text-muted);">Balance on delivery</span><span>${u.formatPrice(window.VVXDeposit.split(totalConverted).remaining, targetCurrency)}</span>
                             </div>
                         `;
         }
@@ -10411,9 +10521,27 @@
             let valid = true;
             let msg = "";
 
-            if (input.hasAttribute("required") && !input.value.trim()) {
+            if (input.type === "file") {
+                const f = input.files && input.files[0];
+                if (!f) {
+                    valid = false;
+                    msg = input.dataset.requiredMsg || "Please choose a file";
+                } else if (!/^image\//.test(f.type)) {
+                    valid = false;
+                    msg = "Please upload an image (PNG or JPG screenshot)";
+                } else if (f.size <= 0 || f.size > 15 * 1024 * 1024) {
+                    valid = false;
+                    msg = "Image must be smaller than 15 MB";
+                }
+            } else if (input.hasAttribute("required") && !input.value.trim()) {
                 valid = false;
-                msg = "This field is required";
+                msg = input.dataset.requiredMsg || "This field is required";
+            } else if (input.id === "contactUsername" && input.value.trim()) {
+                const handle = input.value.trim().replace(/^@/, "");
+                if (/\s/.test(handle) || handle.length < 3) {
+                    valid = false;
+                    msg = "Enter your username without spaces (at least 3 characters)";
+                }
             } else if (input.type === "email" && input.value.trim()) {
                 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
                 if (!emailRegex.test(input.value.trim())) {
@@ -10619,6 +10747,133 @@
     if (typeof window !== "undefined") {
         window.VVXCheckout = VVXCheckout;
     }
+</script>
+
+<!-- ==========================================================================
+     DEPOSIT + PAYMENT SCREENSHOT HELPERS – VVXDeposit
+     ========================================================================== -->
+<script>
+    (function() {
+        "use strict";
+
+        var RATE = 0.5;                 // 50% deposit
+        var MAX_B64 = 700000;           // max characters of base64 sent as text (same as ticket page)
+        var IMGBB_KEY = "";             // optional: paste an imgbb API key to send a link instead of base64
+
+        function $(id) { return document.getElementById(id); }
+
+        function split(total) {
+            total = Math.max(0, Math.round(Number(total) || 0));
+            var deposit = Math.ceil(total * RATE);
+            return { total: total, deposit: deposit, remaining: total - deposit };
+        }
+
+        function currentTotal() {
+            var sub = window.VVXCart.getCartSubtotal();
+            var disc = (window.VVXPromo && window.VVXPromo.calculateDiscount) ? window.VVXPromo.calculateDiscount(sub) : 0;
+            return Math.max(0, sub - disc);
+        }
+
+        function update() {
+            try {
+                var sp = split(currentTotal());
+                var fmt = function(n) { return window.VVXUtils.formatPrice(n, "ETB"); };
+                if ($("depositTotalAmount")) $("depositTotalAmount").textContent = fmt(sp.total);
+                if ($("depositDueAmount")) $("depositDueAmount").textContent = fmt(sp.deposit);
+                if ($("depositRemaining")) $("depositRemaining").textContent = fmt(sp.remaining);
+            } catch (e) { /* cart not ready yet */ }
+        }
+
+        function loadImage(file) {
+            return new Promise(function(resolve, reject) {
+                var url = URL.createObjectURL(file), img = new Image();
+                img.onload = function() { URL.revokeObjectURL(url); resolve(img); };
+                img.onerror = function() { URL.revokeObjectURL(url); reject(new Error("We couldn't read that image. Please upload a PNG or JPG screenshot.")); };
+                img.src = url;
+            });
+        }
+
+        async function compress(file) {
+            var img = await loadImage(file);
+            var dim = 1400, q = 0.75, out = "";
+            for (var i = 0; i < 8; i++) {
+                var sc = Math.min(1, dim / Math.max(img.naturalWidth, img.naturalHeight));
+                var cv = document.createElement("canvas");
+                cv.width = Math.max(1, Math.round(img.naturalWidth * sc));
+                cv.height = Math.max(1, Math.round(img.naturalHeight * sc));
+                var ctx = cv.getContext("2d");
+                ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, cv.width, cv.height);
+                ctx.drawImage(img, 0, 0, cv.width, cv.height);
+                out = cv.toDataURL("image/jpeg", q);
+                if (out.length <= MAX_B64) return out;
+                dim = Math.round(dim * 0.8); q = Math.max(0.5, q - 0.05);
+            }
+            return out;
+        }
+
+        async function host(dataUrl) {
+            var f = new FormData();
+            f.append("image", dataUrl.split(",")[1]);
+            var r = await fetch("https://api.imgbb.com/1/upload?key=" + encodeURIComponent(IMGBB_KEY), { method: "POST", body: f });
+            var j = await r.json();
+            if (!r.ok || !j || !j.data || !j.data.url) throw new Error("host upload failed");
+            return j.data.display_url || j.data.url;
+        }
+
+        async function prepareScreenshot() {
+            var input = $("paymentFile");
+            var file = input && input.files && input.files[0];
+            if (!file) throw new Error("Please upload your Telebirr payment screenshot.");
+            var dataUrl = await compress(file);
+            var hosted = "";
+            if (IMGBB_KEY) { try { hosted = await host(dataUrl); } catch (_) { hosted = ""; } }
+            if (hosted) return { url: hosted };
+            if (dataUrl.length > MAX_B64 * 1.05) throw new Error("That screenshot is too large. Please upload a smaller or cropped screenshot.");
+            return { base64: dataUrl };
+        }
+
+        window.VVXDeposit = { split: split, update: update, prepareScreenshot: prepareScreenshot };
+
+        // preview, placeholder and reset behaviour
+        var previewUrl = null;
+        function hidePreview() {
+            var pv = $("paymentPreview");
+            if (pv) { pv.style.display = "none"; pv.removeAttribute("src"); }
+            if (previewUrl) { try { URL.revokeObjectURL(previewUrl); } catch (_) {} previewUrl = null; }
+        }
+
+        var PLACEHOLDERS = {
+            "": "Your Telegram or WhatsApp username",
+            "Telegram": "@yourusername",
+            "WhatsApp": "Your WhatsApp username or number"
+        };
+
+        var file = $("paymentFile"), method = $("contactMethod"), form = $("checkoutForm");
+        if (file) {
+            file.addEventListener("change", function() {
+                hidePreview();
+                var f = file.files[0], pv = $("paymentPreview");
+                if (f && /^image\//.test(f.type) && pv) {
+                    previewUrl = URL.createObjectURL(f);
+                    pv.src = previewUrl;
+                    pv.style.display = "block";
+                }
+            });
+        }
+        if (method) {
+            method.addEventListener("change", function() {
+                var u = $("contactUsername");
+                if (u) u.placeholder = PLACEHOLDERS[method.value] || PLACEHOLDERS[""];
+            });
+        }
+        if (form) {
+            form.addEventListener("reset", function() {
+                hidePreview();
+                var u = $("contactUsername");
+                if (u) u.placeholder = PLACEHOLDERS[""];
+            });
+        }
+    })();
 </script>
 
 <!-- ==========================================================================
@@ -10921,7 +11176,10 @@
                                 <div class="cart-summary-row"><span>Shipping</span><span>${shippingDisplay}</span></div>
                                 <div class="cart-summary-row total"><span>Total</span><span>${u.formatPrice(totalConverted, targetCurrency)}</span></div>
                                 <div class="cart-summary-row" style="border-top:1px dashed var(--vvx-military); padding-top:0.5rem; margin-top:0.5rem;">
-                                    <span style="font-size:0.75rem; color:var(--vvx-text-muted);">Payment collected on delivery</span>
+                                    <span style="font-size:0.75rem; color:var(--vvx-text-muted);">Deposit due now (50%)</span><span style="font-weight:600;">${u.formatPrice(window.VVXDeposit.split(totalConverted).deposit, targetCurrency)}</span>
+                            </div>
+                            <div class="cart-summary-row">
+                                <span style="font-size:0.75rem; color:var(--vvx-text-muted);">Balance on delivery</span><span>${u.formatPrice(window.VVXDeposit.split(totalConverted).remaining, targetCurrency)}</span>
                                 </div>
                             `;
             };
@@ -10987,6 +11245,7 @@
                     }
 
                     await VVXCheckout.submitOrderToFormspree(order);
+                    window.VVXCart.clearCart();
 
                     form.reset();
                     document.getElementById('countrySelect').value = '';
@@ -11047,7 +11306,9 @@
                     shippingCost: shippingConverted,
                     total: totalConverted,
                     currency: targetCurrency,
-                    paymentMethod: 'Cash on Delivery',
+                    paymentMethod: 'Telebirr (50% deposit)',
+                    deposit: window.VVXDeposit.split(totalConverted).deposit,
+                    remaining: window.VVXDeposit.split(totalConverted).remaining,
                     promoCode: applied ? applied.display : null,
                     promoDiscountRate: applied ? applied.discount : 0,
                     promoDiscountAmount: discountConverted
@@ -11059,7 +11320,7 @@
                     console.error('checkout: failed to store order', err);
                 }
 
-                window.VVXCart.clearCart();
+                // Cart is cleared by handleSubmit only after the order was sent successfully.
                 return order;
             };
 
@@ -11085,8 +11346,20 @@
                 fd.append('orderSubtotal', u.formatPrice(order.subtotal, order.currency));
                 fd.append('shippingCost', u.formatPrice(order.shippingCost, order.currency));
                 fd.append('orderTotal', u.formatPrice(order.total != null ? order.total : order.subtotal, order.currency));
-                fd.append('paymentMethod', 'Cash on Delivery');
-                fd.append('paymentStatus', 'Pending delivery');
+                fd.append('paymentMethod', 'Telebirr - 50% deposit');
+                fd.append('paymentStatus', 'Deposit screenshot submitted - please verify');
+                fd.append('telebirrAccount', '0934592679 (Eyueal)');
+                fd.append('depositAmount', u.formatPrice(order.deposit, order.currency));
+                fd.append('balanceOnDelivery', u.formatPrice(order.remaining, order.currency));
+                fd.append('contactMethod', order.shipping.contactMethod || '');
+                fd.append('contactUsername', order.shipping.contactUsername || '');
+
+                const shot = await window.VVXDeposit.prepareScreenshot();
+                if (shot.url) {
+                    fd.append('paymentScreenshotUrl', shot.url);
+                } else {
+                    fd.append('paymentScreenshotBase64', shot.base64);
+                }
 
                 if (order.promoCode) {
                     fd.append('promoCode', order.promoCode);
@@ -11116,6 +11389,7 @@
             };
 
             VVXCheckout.refreshSummary = function() {
+                if (window.VVXDeposit) window.VVXDeposit.update();
                 const details = window.VVXCart.getCartDetails();
                 const country = document.getElementById('countrySelect')?.value || 'Ethiopia';
                 const currency = 'ETB';
@@ -11192,7 +11466,7 @@
                 `<div class="receipt-row"><span>Shipping</span><span>${u.formatPrice(shippingAmount, order.currency)}</span></div>` :
                 `<div class="receipt-row"><span>Shipping</span><span>Free</span></div>`;
 
-            const paymentMethodLabel = "Cash on Delivery";
+            const paymentMethodLabel = (order.deposit != null) ? "Telebirr (50% deposit)" : "Cash on Delivery";
 
             const customerName = order.shipping.fullName || "";
             const customerPhone = order.shipping.phone || "";
@@ -11212,6 +11486,7 @@
                                 <div class="receipt-row"><span>Date</span><span>${u.escapeHtml(orderDate)}</span></div>
                                 <div class="receipt-row"><span>Customer Name</span><span>${u.escapeHtml(customerName)}</span></div>
                                 <div class="receipt-row"><span>Phone Number</span><span>${u.escapeHtml(customerPhone)}</span></div>
+                                ${order.shipping.contactUsername ? `<div class="receipt-row"><span>${u.escapeHtml(order.shipping.contactMethod || "Contact")}</span><span>${u.escapeHtml(order.shipping.contactUsername)}</span></div>` : ``}
                                 <div class="receipt-row"><span>Shipping Address</span><span>${u.escapeHtml(customerAddress)}</span></div>
                                 <div class="receipt-row"><span>Payment Method</span><span>${u.escapeHtml(paymentMethodLabel)}</span></div>
                                 <div class="receipt-row"><span>Subtotal</span><span>${u.formatPrice(preDiscountSubtotal, order.currency)}</span></div>
@@ -11223,12 +11498,17 @@
                                     </div>
                                 ` : ``}
                                 <div class="receipt-row total"><span>Final Total</span><span>${u.formatPrice(finalTotal, order.currency)}</span></div>
+                                ${order.deposit != null ? `
+                                    <div class="receipt-row"><span>Deposit (50%) sent via Telebirr</span><span>${u.formatPrice(order.deposit, order.currency)}</span></div>
+                                    <div class="receipt-row"><span>Balance due on delivery</span><span>${u.formatPrice(order.remaining, order.currency)}</span></div>
+                                ` : ``}
                                 <div class="receipt-actions">
                                     <button type="button" class="print-receipt-btn" id="printReceiptBtn">Print / Save Receipt</button>
                                     <button type="button" class="download-receipt-btn" id="downloadReceiptBtn">⬇ Download Receipt Now</button>
                                 </div>
                             </div>
 
+                            ${order.deposit != null ? `<p style="margin-top:20px;text-align:center;font-size:0.85rem;color:var(--vvx-text-secondary);">We'll verify your Telebirr payment and contact you on ${u.escapeHtml(order.shipping.contactMethod || "Telegram/WhatsApp")}.</p>` : ``}
                             <p style="margin-top:20px;text-align:center;font-size:0.8rem;color:var(--vvx-text-dim);">Keep your receipt number <strong>${u.escapeHtml(receiptNumber)}</strong> for your records.</p>
                             <p style="margin-top:30px;"><a href="#/collection" class="shop-now-button" style="color:#000;background:#fff;border-color:#000;">Continue Shopping</a></p>
                         `;
