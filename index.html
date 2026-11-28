@@ -7,6 +7,7 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Roboto:wght@300;400;500;700&family=Poppins:wght@400;500;600&family=Montserrat:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet" />
     <!-- Favicon: put your icon file named favicon.png (or favicon.ico) in the same folder as this page -->
+    <link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Pirata+One&display=swap" rel="stylesheet" />
     <link rel="icon" type="image/png" href="./favicon.png" />
     <link rel="shortcut icon" href="./favicon.ico" />
     <link rel="apple-touch-icon" href="./favicon.png" />
@@ -773,6 +774,118 @@
             justify-content: center;
             padding: 0 4px;
             border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* ===== HOME POSTER (full-width, side to side) ===== */
+        .home-poster {
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            background: var(--vvx-black);
+            line-height: 0;
+            overflow: hidden;
+            border-top: var(--border-thin);
+            border-bottom: var(--border-thin);
+        }
+        .home-poster a,
+        .home-poster img {
+            display: block;
+            width: 100%;
+        }
+        .home-poster img {
+            height: auto;          /* poster takes the picture's own proportions, nothing cropped */
+        }
+        /* Dual-poster flicker: A sits in normal flow and sets the size; B and the
+           blackout layer sit exactly on top of it, so nothing can shift or resize. */
+        .home-poster a {
+            position: relative;
+            will-change: transform;
+        }
+        .home-poster img.poster-b {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: fill;      /* fills the exact same box as poster A: no cropping, no black bars */
+            opacity: 0;            /* switched instantly by script, no transitions */
+            pointer-events: none;
+        }
+        /* Gothic call-to-action text on top of the poster */
+        .home-poster .poster-cta {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: flex-end;
+            text-align: left;
+            gap: clamp(0.4rem, 1.2vw, 1rem);
+            padding: 4% 5%;
+            line-height: 1.1;
+            background: radial-gradient(ellipse at bottom left, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.3) 40%, transparent 75%);
+            pointer-events: none;
+        }
+        .poster-cta .cta-top,
+        .poster-cta .cta-bottom {
+            font-family: 'Pirata One', 'UnifrakturCook', serif;
+            font-size: clamp(0.95rem, 2.4vw, 2rem);
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: #d9d2c8;
+            text-shadow: 0 0 10px rgba(0,0,0,0.9), 0 2px 0 #000;
+        }
+        .poster-cta .cta-bottom {
+            color: #c0392b;
+            text-shadow: 0 0 14px rgba(192,57,43,0.8), 0 2px 0 #000;
+        }
+        .poster-cta .cta-main {
+            font-family: 'UnifrakturCook', 'Pirata One', serif;
+            font-weight: 700;
+            font-size: clamp(1.6rem, 6.2vw, 5.2rem);
+            color: #f2ece4;
+            max-width: 14ch;
+            text-shadow:
+                0 0 6px rgba(160,20,20,0.95),
+                0 0 22px rgba(160,20,20,0.75),
+                0 0 48px rgba(106,26,26,0.8),
+                3px 3px 0 #000;
+            animation: ctaFlicker 3.2s infinite;
+        }
+        .poster-cta .cta-btn {
+            margin-top: clamp(0.3rem, 1vw, 0.8rem);
+            font-family: 'Pirata One', serif;
+            font-size: clamp(0.8rem, 1.6vw, 1.3rem);
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: #f2ece4;
+            padding: 0.55em 1.8em;
+            border: 1px solid rgba(192,57,43,0.8);
+            background: rgba(0,0,0,0.55);
+            box-shadow: 0 0 14px rgba(160,20,20,0.5), inset 0 0 10px rgba(160,20,20,0.25);
+            transition: background 0.3s, box-shadow 0.3s;
+        }
+        .home-poster a:hover .cta-btn {
+            background: rgba(106,26,26,0.85);
+            box-shadow: 0 0 26px rgba(192,57,43,0.9), inset 0 0 12px rgba(0,0,0,0.5);
+        }
+        @keyframes ctaFlicker {
+            0%, 18%, 22%, 62%, 64%, 100% { opacity: 1; }
+            20% { opacity: 0.25; }
+            63% { opacity: 0.45; }
+            80% { opacity: 0.85; }
+            82% { opacity: 0.2; }
+            84% { opacity: 1; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .poster-cta .cta-main { animation: none; }
+        }
+        .home-poster .poster-dark {
+            position: absolute;
+            inset: 0;
+            background: #000;
+            opacity: 0;
+            pointer-events: none;
         }
 
         .hero {
@@ -4223,25 +4336,158 @@
          PAGE: HOME  (route: #/home)
          ============================================================ -->
     <div id="page-home">
-        <section class="hero" id="heroSection">
-            <div class="hero-video-wrapper" id="heroVideoWrapper">
-                <iframe
-                id="heroVideo"
-                src="https://www.youtube.com/embed/enXplsM8Lfc?autoplay=1&loop=1&playlist=enXplsM8Lfc&mute=1&controls=1"
-                title="VVX Hero Video"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen>
-            </iframe>
-        </div>
-
-        <div class="hero-overlay">
-            <h1></h1>
-            <p class="sub-headline"></p>
-            <a href="#/collection" class="shop-now-button">Shop Now</a>
-        </div>
+        <!-- ============ HERO POSTER (flickering) ============
+         To change the picture, replace the src below with your image file name or link.
+         To make it clickable, change href="#/collection" to any page. -->
+    <section class="home-poster" id="homePoster" aria-label="Poster">
+        <a href="https://www.vovex.rocks/#/product?slug=vintage-y2k-affliction-style-skull-t-shirt">
+            <!-- Poster A (sets the size of the whole poster) -->
+            <img class="poster-a" src="./poster.jpg" alt="VVX poster" loading="eager" decoding="async" />
+            <!-- Poster B: change src to your second picture. Best if it has the same proportions as A. -->
+            <img class="poster-b" src="./poster 2.jpg" alt="" aria-hidden="true" loading="eager" decoding="async" />
+            <div class="poster-dark" aria-hidden="true"></div>
+            <div class="poster-cta">
+                <span class="cta-top">Purchase this t-shirt</span>
+                <span class="cta-main">Vintage Y2K Affliction Style Skull T-Shirt</span>
+                <span class="cta-bottom">a new drop</span>
+                <span class="cta-btn">Enter the drop &#8594;</span>
+            </div>
+        </a>
     </section>
+
+  
+    <script>
+    /* Broken-electrical-display flicker between poster A and poster B.
+       NOTE: this script sits ABOVE the poster markup, so it must wait for the page
+       to finish parsing before looking for #homePoster (otherwise it finds nothing
+       and silently quits, which is why the flicker never ran). */
+    function initPosterFlicker() {
+        "use strict";
+        var root = document.getElementById("homePoster");
+        if (!root) return;
+        var box = root.querySelector("a");
+        var A = root.querySelector(".poster-a"),
+            B = root.querySelector(".poster-b"),
+            D = root.querySelector(".poster-dark");
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+        var ready = false, running = false, onScreen = false, timer = null, queue = [];
+
+        function rnd(a, b) { return a + Math.random() * (b - a); }
+        function irnd(a, b) { return Math.floor(rnd(a, b + 1)); }
+        function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+        /* one frame = which poster, how dark (0..1), how long (ms), sideways jitter (px) */
+        function f(s, d, t, j) { return { s: s, d: d, t: t, j: j || 0 }; }
+
+        function show(fr) {
+            B.style.opacity = fr.s === "B" ? "1" : "0";
+            D.style.opacity = String(fr.d);
+            box.style.transform = fr.j ? "translateX(" + fr.j.toFixed(1) + "px)" : "";
+        }
+
+        function hold() {                       /* calm stretch on poster A, irregular */
+            var r = Math.random();
+            var t = r < 0.10 ? rnd(1800, 3200) : r < 0.45 ? rnd(600, 1600) : rnd(120, 700);
+            return [f("A", 0, t)];
+        }
+
+        function build() {
+            var q = hold(), r = Math.random(), i;
+
+            if (r < 0.30) {                     /* quick single flash of B */
+                q.push(f("B", 0, rnd(25, 140)), f("A", 0, 0));
+            } else if (r < 0.52) {              /* double flicker */
+                q.push(f("B", 0, rnd(30, 90)), f("A", 0, rnd(35, 120)),
+                       f("B", 0, rnd(30, 100)), f("A", 0, 0));
+            } else if (r < 0.68) {              /* triple flicker */
+                q.push(f("B", 0, rnd(25, 80)), f("A", 0, rnd(30, 90)),
+                       f("B", 0, rnd(25, 80)), f("A", 0, rnd(30, 90)),
+                       f("B", 0, rnd(30, 110)), f("A", 0, 0));
+            } else if (r < 0.86) {              /* chaotic burst: fighting for the space */
+                var n = irnd(6, 14);
+                for (i = 0; i < n; i++) {
+                    var j = (Math.random() < 0.5 ? -1 : 1) * rnd(0.5, 3);
+                    q.push(f(Math.random() < 0.5 ? "A" : "B", 0, rnd(15, 90), j));
+                }
+                q.push(f("A", 0, 0));
+            } else {                            /* B takes over for a while, then fights back */
+                q.push(f("B", 0, rnd(300, 1800)), f("A", 0, rnd(30, 80)),
+                       f("B", 0, rnd(60, 250)), f("A", 0, rnd(30, 80)),
+                       f("B", 0, rnd(25, 70)), f("A", 0, rnd(40, 140)),
+                       f("B", 0, rnd(20, 50)), f("A", 0, 0));
+            }
+            return q;
+        }
+
+        function next() {
+            if (!queue.length) queue = build();
+            var fr = queue.shift();
+            show(fr);
+            timer = setTimeout(next, Math.max(fr.t, 1));
+        }
+
+        function start() {
+            if (running || !ready || !onScreen || document.hidden || reduce.matches) return;
+            running = true;
+            next();
+        }
+        function stop() {
+            running = false;
+            clearTimeout(timer);
+            queue = [];
+            show(f("A", 0, 0));
+        }
+        function sync() {
+            if (ready && onScreen && !document.hidden && !reduce.matches) start(); else stop();
+        }
+
+        /* If a poster file can't be found, show a labelled stand-in so the flicker is
+           still visible and you can see which file name is missing. */
+        function standIn(label, bg, fg) {
+            var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 800">' +
+                '<rect width="1920" height="800" fill="' + bg + '"/>' +
+                '<text x="960" y="380" fill="' + fg + '" font-family="Arial,sans-serif" font-size="110" font-weight="700" text-anchor="middle">' + label + '</text>' +
+                '<text x="960" y="480" fill="' + fg + '" font-family="Arial,sans-serif" font-size="44" text-anchor="middle">image file not found - check its name and folder</text></svg>';
+            return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+        }
+
+        /* preload + decode both images first so there is never a blank or white flash */
+        function loaded(img, label, bg, fg) {
+            return new Promise(function (res) {
+                var fell = false;
+                function fallback() {
+                    if (fell) return res();
+                    fell = true;
+                    console.warn("Poster not found: " + (img.getAttribute("src") || ""));
+                    img.addEventListener("load", done, { once: true });
+                    img.src = standIn(label, bg, fg);
+                }
+                function done() {
+                    if (!img.naturalWidth) return fallback();
+                    (img.decode ? img.decode().catch(function () {}) : Promise.resolve()).then(res);
+                }
+                if (img.complete) done();
+                else { img.addEventListener("load", done, { once: true }); img.addEventListener("error", fallback, { once: true }); }
+            });
+        }
+        Promise.all([
+            loaded(A, "POSTER A", "#5a1a1a", "#f5f0ea"),
+            loaded(B, "POSTER B", "#1a3a5a", "#f5f0ea")
+        ]).then(function () { ready = true; sync(); });
+
+        if ("IntersectionObserver" in window) {
+            new IntersectionObserver(function (e) { onScreen = e[0].isIntersecting; sync(); }, { threshold: 0.01 }).observe(root);
+        } else { onScreen = true; }
+        document.addEventListener("visibilitychange", sync);
+        if (reduce.addEventListener) reduce.addEventListener("change", sync); else if (reduce.addListener) reduce.addListener(sync);
+    }
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initPosterFlicker);
+    } else {
+        initPosterFlicker();
+    }
+    </script>
 
     <section class="wall-teaser" aria-label="Wall of cool people teaser">
         <a href="#/wall" class="wall-teaser-link">
@@ -4250,7 +4496,20 @@
             <span class="wall-teaser-arrow">→</span>
         </a>
     </section>
-
+ <!-- ============ SECOND POSTER (single picture, no flicker) ============
+         To change the picture, replace the src below (default: poster3.jpg in the same folder). -->
+    <section class="home-poster" id="homePoster2" aria-label="Poster">
+        <a href="https://www.vovex.rocks/#/product?slug=vintage-y2k-affliction-style-skull-t-shirt">
+            <img class="poster-single" src="./eman.jpg" alt="VVX poster" loading="lazy" decoding="async"
+                 onerror="this.onerror=null;this.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 1920 800&quot;><rect width=&quot;1920&quot; height=&quot;800&quot; fill=&quot;#2a1a1a&quot;/><text x=&quot;960&quot; y=&quot;400&quot; fill=&quot;#f5f0ea&quot; font-family=&quot;Arial&quot; font-size=&quot;60&quot; text-anchor=&quot;middle&quot;>poster3.jpg not found - check its name and folder</text></svg>');" />
+            <div class="poster-cta">
+                <span class="cta-top">Purchase this t-shirt</span>
+                <span class="cta-main">Vintage Y2K Affliction Style Skull T-Shirt</span>
+                <span class="cta-bottom">a new drop</span>
+                <span class="cta-btn">Enter the drop &#8594;</span>
+            </div>
+        </a>
+    </section>
     <section class="featured-product">
         <p class="featured-quote">
             "In another life, I'm gonna be those <span class="highlight">National Geography</span> guys in 1990s with grey uniform in savannah."
@@ -4267,6 +4526,8 @@
         <p class="section-subtitle">Our Bestsellers, Loved by Many</p>
         <div id="bestSellerGrid"></div>
     </section>
+
+   
 </div>
 
 <!-- ============================================================
@@ -5074,7 +5335,6 @@
                     <li><a href="#/contact">Contact Us</a></li>
                     <li><a href="#/press">Press</a></li>
                     <li><a href="#/faq">FAQ</a></li>
-                    <li><a href="#">Catalog Unsubscribe</a></li>
                 </ul>
             </div>
             <div class="footer-section">
@@ -5086,8 +5346,7 @@
             <div class="footer-section">
                 <h4>Services</h4>
                 <ul>
-                    <li><a href="www.vovex.tech">Personalization</a></li>
-                    <li><a href="www.vovex.tech">Personalization FAQ</a></li>
+                    <li><a href="www.vovex.tech">Web Development</a></li>
                 </ul>
             </div>
             <div class="footer-section">
@@ -5129,24 +5388,6 @@
         const icon = document.querySelector('.mode-toggle i');
         icon.innerHTML = document.body.classList.contains('dark-mode') ? '&#9788;' : '&#9789;';
     }
-
-    // ===== Hero video click-to-unmute (preserves loop) =====
-    document.addEventListener('click', function(e) {
-        const heroSection = document.getElementById('heroSection');
-        if (!heroSection || !heroSection.contains(e.target)) return;
-        if (e.target.closest('.shop-now-button')) return;
-        const iframe = document.getElementById('heroVideo');
-        if (!iframe) return;
-
-        const currentSrc = iframe.src;
-        if (currentSrc.includes('mute=1')) {
-            let newSrc = currentSrc.replace(/[?&]mute=1/, '');
-            if (!newSrc.includes('controls=')) {
-                newSrc += (newSrc.includes('?') ? '&' : '?') + 'controls=1';
-            }
-            iframe.src = newSrc;
-        }
-    });
 
     // ===== Hamburger toggle =====
     document.addEventListener('DOMContentLoaded', function() {
